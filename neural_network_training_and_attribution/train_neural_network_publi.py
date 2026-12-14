@@ -26,20 +26,13 @@ def main():
                                         save_dir="/Data/gfi/users/rogui7909/wanbd_logs/",
                                         dir="/Data/gfi/users/rogui7909/wanbd_logs/wandb",
                                         )
-    
-
-        
-    # init_config = load_config(config_path)
-    
     wandb_logger.experiment # Initialize wandb
-    # config = wandb_logger.experiment.config
     
     callbacks = [EarlyStopping(monitor="val/loss", mode="min", patience=5), 
                     get_checkpoint_callback(wandb_logger),
-                    # BestF1Callback(multi_horizon=True)
                     ]    
     
-    accelerator = 'gpu' #if torch.cuda.is_available() else 'cpu'
+    accelerator = 'gpu' if torch.cuda.is_available() else 'cpu'
     
     trainer = Trainer(limit_train_batches=1.0, 
                       max_epochs=100, 
@@ -47,19 +40,7 @@ def main():
                       log_every_n_steps=1, default_root_dir="/Data/gfi/users/rogui7909/lightning_checkpoint/",
                       callbacks=callbacks, deterministic=False,
                       accelerator=accelerator, devices=1)
-
-
-    # class FocalLoss(nn.Module):
-    #     def __init__(self, alpha=0.25, gamma=2.0):
-    #         super().__init__()
-    #         self.alpha = alpha
-    #         self.gamma = gamma
-    #     def forward(self, input, target):
-    #         ce = nn.functional.cross_entropy(input, target, reduction='none')
-    #         pt = torch.exp(-ce)
-    #         return ((1 - pt) ** self.gamma * self.alpha * ce).mean()
     loss = nn.CrossEntropyLoss(weight=torch.tensor([1.0, 19.0]))  # Adjust weights for class imbalance
-    # loss = FocalLoss(alpha=0.25, gamma=2.0)  # Use Focal Loss for class imbalance
     lightning_model = ExtremeRainPredictor(
                             NN, 
                             learning_rate= 0.0001, 
@@ -75,8 +56,5 @@ def main():
 
 
 if __name__ == "__main__":
-    # parser = argparse.ArgumentParser(description="Run model attribution")
-    # parser.add_argument("--config_path", type=str, default="/home/rogui7909/code/predict_rain_norway/predict_rain_norge/ml_module_rain/configs/config-defaults.yaml", help="path to config file")
-    # args = parser.parse_args()
     main()
 
