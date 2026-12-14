@@ -24,7 +24,7 @@ CNN_first_out_channels:
   desc: Number of channels after the first conv layer
   value: 16
 CNN_channels_increase_per_layer:
-  desc: Channel increase after the first layer
+  desc: Channel increase after the first layer 
   value: 2
 CNN_max_channels:
   desc: Maximum number of channels

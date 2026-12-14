@@ -15,7 +15,6 @@ class MyDataLoader:
         self.make_train_val_test_split_datasets()
         self.make_data_loaders()
 
-
     def load_rain_data(self):
         ds_rain = xr.open_dataset(self.config['file_name_data_out']).tp
         ds_rain = add_timesteps(ds_rain, num_timesteps_predicted=self.config['num_timesteps_predicted'])
